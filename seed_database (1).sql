@@ -2,7 +2,9 @@
 -- SECTION 1: DATABASE SETUP
 -- ============================================================
 
--- Create the database required for the system.
+CREATE DATABASE Irongrid;
+
+USE  Irongrid;
 
 
 
@@ -14,7 +16,12 @@
 -- Define all required columns, data types, constraints,
 -- and the primary key according to the project specification.
 
+CREATE TABLE Units (
+Id int AUTO_INCREMENT PRIMARY KEY,
+UnitName varchar(100) DEFAULT "Unknown Unit" NOT NULL,
+Sector varchar(100) DEFAULT "General" NOT NULL
 
+);
 
 
 -- ============================================================
@@ -25,7 +32,14 @@
 -- Define all required columns, data types, constraints,
 -- and the primary key according to the project specification.
 
-
+CREATE TABLE Assets (
+    Id int AUTO_INCREMENT PRIMARY KEY , 
+    UnitId int NOT NULL,
+    AssetSerial varchar(100) NOT NULL, 
+    AssetType varchar(25) DEFAULT "GenericAsset" NOT NULL,
+    FOREIGN KEY (UnitId)
+    REFERENCES Units(Id)
+);
 
 -- ============================================================
 -- SECTION 4: ASSETLIVESTATUSES TABLE
@@ -35,6 +49,16 @@
 -- Define all required columns, data types, constraints,
 -- and the primary key according to the project specification.
 
+CREATE TABLE AssetLiveStatuses(
+    AssetId int PRIMARY KEY,
+    AssetType varchar(25) NOT NULL,
+    RawValue varchar(100) NOT NULL,
+    ProcessedStatus varchar(25) NOT NULL,
+    IsVerified BOOLEAN DEFAULT 0,
+    LastUpdate DATE NOT NULL,
+    FOREIGN KEY (AssetId)
+    REFERENCES Assets(Id)
+);
 
 
 INSERT INTO Units (Id, UnitName, Sector) VALUES
@@ -139,7 +163,7 @@ INSERT INTO Units (Id, UnitName, Sector) VALUES
 (99, 'Recon Unit 512', 'Southern Sector'),
 (100, 'Perimeter Guard 982', 'Northern Sector');
 
-INSERT INTO Assets (Id, UnitId, AssetSerial, Type) VALUES
+INSERT INTO Assets (Id, UnitId, AssetSerial, AssetType) VALUES
 (1, 1, 'SENSOR-NORTH-872', 'PerimeterSensor'),
 (2, 1, 'UAV-COAST-070', 'UAV'),
 (3, 2, 'SENSOR-EAST-414', 'PerimeterSensor'),
