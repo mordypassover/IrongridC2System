@@ -22,6 +22,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<IAssetsDbService, AssetsDbService>();
 builder.Services.AddScoped<IAssetsStatusService, AssetsStatusService>();
+builder.Services.AddScoped<IReportsService, ReprtsService>();
 
 var app = builder.Build();
 

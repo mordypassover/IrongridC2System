@@ -5,7 +5,7 @@ namespace IrongridApi.Models
     public class Unit
     {
         [Key]
-        public int? Id {  get; set; }
+        public int Id {  get; set; }
 
         [StringLength(100)]
         public string UnitName {  get; set; }
