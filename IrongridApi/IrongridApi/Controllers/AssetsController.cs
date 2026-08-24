@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.Formatters;
 namespace IrongridApi.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/assets")]
 public class AssetsController : ControllerBase
 {
     private readonly IAssetsDbService _assetsDbService;
