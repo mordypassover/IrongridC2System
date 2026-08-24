@@ -56,7 +56,9 @@ public class RegisterToDbService
     private AssetLiveStatuses ProsesUav(FieldReport report)
     {
         string processedStatus = "Warning";
-        if (int.TryParse(report.RawValue, out int batery) && batery >= 20 && batery <= 100)
+
+        bool isNum = int.TryParse(report.RawValue, out int batery);
+        if (isNum && batery >= 20 && batery <= 100)
         {
             processedStatus = "Stable";
         }
@@ -66,7 +68,7 @@ public class RegisterToDbService
             AssetType = report.AssetType,
             RawValue = report.RawValue,
             ProcessedStatus = processedStatus,
-            IsVerified = batery >= 0 && batery <= 100,
+            IsVerified = batery >= 0 && batery <= 100 && isNum,
             LastUpdate = report.Timestamp
         }; 
     }

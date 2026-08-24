@@ -55,7 +55,7 @@ CREATE TABLE AssetLiveStatuses(
     RawValue varchar(100) NOT NULL,
     ProcessedStatus varchar(25) NOT NULL,
     IsVerified BOOLEAN DEFAULT 0,
-    LastUpdate DATE NOT NULL,
+    LastUpdate DATETIME NOT NULL,
     FOREIGN KEY (AssetId)
     REFERENCES Assets(Id)
 );
